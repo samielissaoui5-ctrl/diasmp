@@ -235,8 +235,10 @@ g.innerHTML = gr;
 const toast = el("toast"); let tt;
 document.addEventListener("click", async e => {
   const b = e.target.closest("[data-copy]"); if (!b) return;
-  try { await navigator.clipboard.writeText(b.dataset.copy); toast.textContent = "Copied " + b.dataset.copy; }
-  catch { toast.textContent = "Copy: " + b.dataset.copy; }
+  const txt = b.dataset.copy; let ok = false;
+  try { if (navigator.clipboard && window.isSecureContext) { await navigator.clipboard.writeText(txt); ok = true; } } catch {}
+  if (!ok) { const ta = document.createElement("textarea"); ta.value = txt; ta.setAttribute("readonly", ""); ta.style.cssText = "position:fixed;top:0;left:0;opacity:0"; document.body.appendChild(ta); ta.focus(); ta.select(); ta.setSelectionRange(0, txt.length); try { ok = document.execCommand("copy"); } catch {} ta.remove(); }
+  toast.textContent = ok ? "Copied " + txt : "Press and hold to copy: " + txt;
   toast.classList.add("on"); clearTimeout(tt); tt = setTimeout(() => toast.classList.remove("on"), 1800);
 });
 }
