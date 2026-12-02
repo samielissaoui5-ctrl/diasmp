@@ -88,7 +88,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-betw
 </style>
 </head>
 <body>
-<nav><div class="wrap"><b>DIA SMP</b><a href="#about">About</a><a href="#join">How to join</a><a href="#scythe">The Scythe</a></div></nav>
+<nav><div class="wrap"><b>DIA SMP</b><a href="#about">About</a><a href="#join">How to join</a></div></nav>
 
 <header class="hero band">
   <svg class="stars" id="stars" aria-hidden="true"></svg>
@@ -96,20 +96,15 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-betw
     <div>
       <h1>DIA SMP</h1>
       <p class="lead">Our school's own Minecraft survival server. Open to everyone, on Java and Bedrock.</p>
-      <p class="lead" style="margin-top:8px;color:#ffd166"><b>🛡️ PvP is off until Saturday 5 December, 9 am (Dubai time).</b></p>
+      <p class="lead" style="margin-top:8px;color:#ffd166"><b>🛡️ PvP is off until Thursday 3 December, 11 am (Dubai time).</b></p>
       <div class="count" id="count" aria-live="polite">
         <div><span id="d">0</span><small>days</small></div>
         <div><span id="h">00</span><small>hours</small></div>
         <div><span id="m">00</span><small>minutes</small></div>
         <div><span id="s">00</span><small>seconds</small></div>
       </div>
-      <p class="when" id="when">Opens <em>Thursday 3 December, 10:00 am</em> (Dubai time)</p>
+      <p class="when" id="when">Opens <em>Thursday 3 December, 11:00 am</em> (Dubai time)</p>
     </div>
-    <div class="scene" aria-hidden="true">
-      <img id="sc1" alt="">
-      <div class="glint" id="gl"></div>
-    </div>
-  </div>
   <div class="ground"><svg id="ground" viewBox="0 0 1200 110" preserveAspectRatio="none" aria-hidden="true"></svg></div>
 </header>
 
@@ -170,28 +165,6 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-betw
   </div>
 </section>
 
-<section class="band scythe" id="scythe">
-  <div class="wrap">
-    <div class="badge">
-      <img id="sc2" alt="The Scythe">
-      <p>Only one exists</p>
-    </div>
-    <div>
-      <h2>The Scythe</h2>
-      <p class="intro" style="color:#d9c3e6">One legendary weapon belongs to whoever has the <b>most kills</b> on the server. Take the top spot and it's yours. Lose it, and it moves straight to the new leader.</p>
-      <div class="pw">
-        <div><i>2x</i><p style="margin:0"><b>Twice a Density V mace</b><span>Double the base damage of a mace, with Density X for brutal smash attacks.</span></p></div>
-        <div><i>LUNGE</i><p style="margin:0"><b>Right-click to dash</b><span>Lunge forward like a Lunge III spear, with half the cooldown and no hunger cost.</span></p></div>
-        <div><i>WIND</i><p style="margin:0"><b>Wind Burst II</b><span>Smash an enemy and get launched back into the air for another hit.</span></p></div>
-        <div><i>6</i><p style="margin:0"><b>6-block reach</b><span>Hit players from twice as far away as normal.</span></p></div>
-        <div><i>REAPER</i><p style="margin:0"><b>Reaper's Wind</b><span>Comes with its own wind charge, twice as strong as normal, that comes straight back after every throw.</span></p></div>
-        <div><i>SAFE</i><p style="margin:0"><b>Safe landings</b><span>No fall damage after launching with Reaper's Wind or hitting someone with the Scythe.</span></p></div>
-      </div>
-      <p class="rule">The <b>Kills</b> sidebar shows who's winning.</p>
-    </div>
-  </div>
-</section>
-
 <footer class="band">
   <div class="wrap">
     <span>DIA SMP · Java: play.diasmp.com · Bedrock: bedrock.diasmp.com (port 19132)</span>
@@ -202,11 +175,8 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-betw
 
 <script>
 {
-const SCY = "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAABUUlEQVR4Xo1SPU/CUBQ9Faq1VgYkDH7sRIn/wNloYmLcnRkY/CEuJk4aJ6OjgybGOPIHTBoCVBgqBhiIFmsr0GKoeY+8piCv9AxNXu87H/e+K2ACGVH22C9ZSkFZSGFpPo0ftw3b+cCL9S4EKf6BEdXcCa13fjdgDtZhDFeRiLewEmsgGatj+/Kc1rVBl3Lj5EPIjKjeF+AqGTjLafQTEiSrANcuwbLKuPoy8Pywi6dHHWcXVY+IxDOi4qm5PE6v73DTa0GWklD6XShmA7Z7i2+njZ5j+KmPsTXWNI1BREax7LH+ps3naC+LYr2DWrlJ26AtzCKGYS60GgCZ06Q7KUcW4CGSAHE/3M+i+Gb6vTPBSAI+hOG/IHSIYWDuJd1ErTKafPB+9ART3P1N5GGWe6RXyOfWcLCzyDXhbh5zr+ifeNWa0Nw+9y4Xm6LksTXn4Q/UQJLWhXwP0wAAAABJRU5ErkJggg==";
-for (const id of ["sc1","sc2"]) document.getElementById(id).src = SCY;
-document.getElementById("gl").style.setProperty("--m", `url(${SCY})`);
 
-const target = Date.parse("2026-12-03T10:00:00+04:00");
+const target = Date.parse("2026-12-03T11:00:00+04:00");
 const el = id => document.getElementById(id);
 const pad = n => String(n).padStart(2, "0");
 const tick = () => {
