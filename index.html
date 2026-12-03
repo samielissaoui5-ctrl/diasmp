@@ -106,14 +106,14 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-betw
     <div>
       <h1>DIA SMP</h1>
       <p class="lead">Our school's own Minecraft survival server. Open to everyone, on Java and Bedrock.</p>
-      <p class="lead" style="margin-top:8px;color:#ffd166"><b>🛡️ PvP is off until Thursday 3 December, 11 am (Dubai time).</b></p>
+      <p class="lead" style="margin-top:8px;color:#ffd166"><b>🛡️ PvP is off until Thursday 3 December, 10 am (Dubai time).</b></p>
       <div class="count" id="count" aria-live="polite">
         <div><span id="d">0</span><small>days</small></div>
         <div><span id="h">00</span><small>hours</small></div>
         <div><span id="m">00</span><small>minutes</small></div>
         <div><span id="s">00</span><small>seconds</small></div>
       </div>
-      <p class="when" id="when">Starts <em>Thursday 3 December, 11:00 am</em> (Dubai time)</p>
+      <p class="when" id="when">Starts <em>Thursday 3 December, 10:00 am</em> (Dubai time)</p>
     </div>
   <div class="ground"><svg id="ground" viewBox="0 0 1200 110" preserveAspectRatio="none" aria-hidden="true"></svg></div>
 </header>
@@ -214,7 +214,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-betw
 <script>
 {
 
-const target = Date.parse("2026-12-03T11:00:00+04:00");
+const target = Date.parse("2026-12-03T10:00:00+04:00");
 const el = id => document.getElementById(id);
 const pad = n => String(n).padStart(2, "0");
 const tick = () => {
