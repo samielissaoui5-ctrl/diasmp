@@ -70,6 +70,7 @@ li{margin:4px 0}
 .elect input,.elect textarea{width:100%;font:600 17px "Nunito Sans",system-ui,sans-serif;color:var(--ink);background:#0b0f29;border:2px solid var(--edge);padding:10px 12px;margin-top:4px}
 .elect textarea{min-height:90px;resize:vertical}
 .elect .cands{margin-top:22px;text-align:left}.elect .cands h3{font-size:22px;margin-bottom:8px}.elect .cand{background:#0b0f29;border-left:5px solid var(--gold);padding:12px 14px;margin:8px 0}.elect .cand b{font-size:19px}.elect .cand span{display:block;color:var(--mute)}
+.poll .opt{display:flex;align-items:center;gap:10px;background:#0b0f29;border-left:5px solid var(--gold);padding:12px 14px;margin:8px 0;cursor:pointer}.poll .opt input{width:auto;margin:0}.poll .opt b{font-size:19px}.poll .opt span{display:block;color:var(--mute);font-weight:600}.poll button:disabled{opacity:.5;cursor:not-allowed}#pollmsg{min-height:1.4em;font-weight:800;margin:0}
 #elmsg{min-height:1.4em;font-weight:800;margin:0}
 .totem{background:linear-gradient(180deg,var(--bg2) 0%,var(--bg) 100%);text-align:center}
 .totem .box{max-width:760px;margin:0 auto;border:3px dashed #5fe3e0;background:#0c1a33;padding:clamp(22px,4vw,40px);box-shadow:0 0 40px rgba(95,227,224,.15)}
@@ -165,6 +166,19 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-betw
   </div>
 </section>
 
+<section class="band elect poll" id="poll">
+  <div class="box">
+    <h2>🗳️ The Poll</h2>
+    <p class="intro" style="margin:0 auto">Vote for the next president of DIA SMP. Voting opens <b>Saturday 5 December, 10:00 am</b> (Dubai time). One vote per email.</p>
+    <form id="pollform">
+      <label class="opt"><input type="radio" name="vote" value="samisuii" required><div><b>samisuii</b><span>"I will help stop griefing and fighting on the DIA SMP."</span></div></label>
+      <label>Your email (required to vote)<input name="email" type="email" required maxlength="120" autocomplete="email"></label>
+      <button type="submit" id="pollbtn">Vote</button>
+      <p id="pollmsg" role="status"></p>
+    </form>
+  </div>
+</section>
+
 <section class="band elect" id="election">
   <div class="box">
     <h2>👑 The Election</h2>
@@ -176,10 +190,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-betw
       <button type="submit">Apply to run</button>
       <p id="elmsg" role="status"></p>
     </form>
-    <div class="cands">
-      <h3>On the poll</h3>
-      <div class="cand"><b>samisuii</b><span>"I will help stop griefing and fighting on the DIA SMP."</span></div>
-    </div>
+  </div>
   </div>
 </section>
 
@@ -262,6 +273,30 @@ document.getElementById("elform").addEventListener("submit", async (e) => {
   } catch { m.innerHTML = "Could not send. Please try again, or message your username and reason to the server admin on WhatsApp."; }
   b.disabled = false;
 });
+
+{
+  const OPEN = Date.parse("2026-12-05T10:00:00+04:00");
+  const f = document.getElementById("pollform"), m = document.getElementById("pollmsg"), b = document.getElementById("pollbtn");
+  const locked = () => Date.now() < OPEN;
+  const refresh = () => { const l = locked(); b.disabled = l; [...f.elements].forEach(x => { if (x !== b) x.disabled = l; }); if (l) m.textContent = "Voting opens Saturday 5 December, 10:00 am (Dubai time)."; else if (m.textContent.startsWith("Voting opens")) m.textContent = ""; };
+  refresh(); setInterval(refresh, 1000);
+  f.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    if (locked()) { refresh(); return; }
+    b.disabled = true; m.textContent = "Sending...";
+    try {
+      const d = Object.fromEntries(new FormData(f));
+      d.email = d.email.trim().toLowerCase();
+      d._subject = "DIA SMP VOTE: " + d.vote;
+      d._captcha = "false"; d._template = "table";
+      const r = await fetch("https://formsubmit.co/ajax/sami.elissaoui5@gmail.com", { method: "POST", headers: { "Content-Type": "application/json", "Accept": "application/json" }, body: JSON.stringify(d) });
+      const j = await r.json().catch(() => ({}));
+      if (!r.ok || j.success === "false" || j.success === false) throw 0;
+      f.reset(); m.textContent = "Vote sent! Thanks for voting.";
+    } catch { m.textContent = "Could not send your vote. Please try again."; }
+    b.disabled = false;
+  });
+}
 </script>
 </body>
 </html>
