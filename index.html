@@ -62,6 +62,15 @@ button:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
 ol{padding-left:1.3em;margin:10px 0 0}
 li{margin:4px 0}
 .port{display:inline-block;background:var(--vio);color:#fff;font-weight:800;font-size:18px;padding:2px 10px;margin-left:4px;font-variant-numeric:tabular-nums}
+
+.elect{background:var(--bg);text-align:center}
+.elect .box{max-width:760px;margin:0 auto;border:3px solid var(--gold);background:#14122e;padding:clamp(22px,4vw,40px)}
+.elect form{display:grid;gap:12px;text-align:left;margin-top:16px}
+.elect label{font-weight:800;font-size:16px}
+.elect input,.elect textarea{width:100%;font:600 17px "Nunito Sans",system-ui,sans-serif;color:var(--ink);background:#0b0f29;border:2px solid var(--edge);padding:10px 12px;margin-top:4px}
+.elect textarea{min-height:90px;resize:vertical}
+.elect .hp{position:absolute;left:-9999px}
+#elmsg{min-height:1.4em;font-weight:800;margin:0}
 .totem{background:linear-gradient(180deg,var(--bg2) 0%,var(--bg) 100%);text-align:center}
 .totem .box{max-width:760px;margin:0 auto;border:3px dashed #5fe3e0;background:#0c1a33;padding:clamp(22px,4vw,40px);box-shadow:0 0 40px rgba(95,227,224,.15)}
 .totem .gem{font-size:54px;line-height:1;display:block;margin-bottom:10px;filter:drop-shadow(0 0 12px rgba(95,227,224,.6))}
@@ -103,7 +112,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-betw
         <div><span id="m">00</span><small>minutes</small></div>
         <div><span id="s">00</span><small>seconds</small></div>
       </div>
-      <p class="when" id="when">Opens <em>Thursday 3 December, 11:00 am</em> (Dubai time)</p>
+      <p class="when" id="when">Starts <em>Thursday 3 December, 11:00 am</em> (Dubai time)</p>
     </div>
   <div class="ground"><svg id="ground" viewBox="0 0 1200 110" preserveAspectRatio="none" aria-hidden="true"></svg></div>
 </header>
@@ -156,6 +165,21 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-betw
   </div>
 </section>
 
+<section class="band elect" id="election">
+  <div class="box">
+    <h2>👑 The Election</h2>
+    <p class="intro" style="margin:0 auto">Want to run for president of DIA SMP? Apply below. We read every application and pick who goes on the poll.</p>
+    <form id="elform">
+      <label>Minecraft username (IGN)<input name="ign" required maxlength="32" autocomplete="off"></label>
+      <label>Why should you be president?<textarea name="reason" required maxlength="600"></textarea></label>
+      <label>Your email<input name="email" type="email" required maxlength="120" autocomplete="email"></label>
+      <input class="hp" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <button type="submit">Apply to run</button>
+      <p id="elmsg" role="status"></p>
+    </form>
+  </div>
+</section>
+
 <section class="band totem" id="totem">
   <div class="box">
     <span class="gem" aria-hidden="true">💎</span>
@@ -186,7 +210,7 @@ const tick = () => {
   const m = Math.floor(t / 6e4); t -= m * 6e4;
   const s = Math.floor(t / 1e3);
   el("d").textContent = d; el("h").textContent = pad(h); el("m").textContent = pad(m); el("s").textContent = pad(s);
-  if (target - Date.now() <= 0) { el("when").innerHTML = "<em>The server is open!</em> Join now with the addresses below."; clearInterval(timer); }
+  if (target - Date.now() <= 0) { el("when").innerHTML = "<em>The server has started!</em> Join now with the addresses below."; clearInterval(timer); }
 };
 const timer = setInterval(tick, 1000); tick();
 
@@ -220,6 +244,21 @@ document.addEventListener("click", async e => {
   toast.classList.add("on"); clearTimeout(tt); tt = setTimeout(() => toast.classList.remove("on"), 1800);
 });
 }
+
+document.getElementById("elform").addEventListener("submit", async (e) => {
+  e.preventDefault();
+  const f = e.target, m = document.getElementById("elmsg"), b = f.querySelector("button");
+  b.disabled = true; m.textContent = "Sending...";
+  try {
+    const d = Object.fromEntries(new FormData(f));
+    d._subject = "DIA SMP election application: " + d.ign;
+    d._captcha = "false";
+    const r = await fetch("https://formsubmit.co/ajax/sami.elissaoui5@gmail.com", { method: "POST", headers: { "Content-Type": "application/json", "Accept": "application/json" }, body: JSON.stringify(d) });
+    if (!r.ok) throw 0;
+    f.reset(); m.textContent = "Application sent! We'll let you know if you're on the poll.";
+  } catch { m.textContent = "Something went wrong. Please try again."; }
+  b.disabled = false;
+});
 </script>
 </body>
 </html>
